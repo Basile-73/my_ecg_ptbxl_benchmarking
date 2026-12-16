@@ -1,0 +1,5 @@
+# Recovered from W&B run(s): 3qc6cln0
+model: {name: unet, is_mamba: false, is_stage_2: false, pre_trained_weights_path: model_weights/length_eu_european_st_t_best_1800_unet.pth,
+  seed: 42, type: unet}
+training: {batch_size: 32, batchsize: 32, early_stopping_patience: 100, epochs: 500, learning_rate: 0.001, loss_function: MSE,
+  optimizer: Adam, scheduler: ReduceLROnPlateau, wandb: true}

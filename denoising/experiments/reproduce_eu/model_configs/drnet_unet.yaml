@@ -1,0 +1,5 @@
+# Recovered from W&B run(s): t2rn0jk4
+model: {name: drnet_unet, is_mamba: false, is_stage_2: true, seed: 42, stage_1_type: unet, stage_1_weights_path: model_weights/reproduce_eu_european_st_t_best_14400_unet.pth,
+  type: drnet}
+training: {batch_size: 32, batchsize: 32, early_stopping_patience: 120, epochs: 500, learning_rate: 0.001, loss_function: MSE,
+  optimizer: Adam, scheduler: ReduceLROnPlateau, wandb: true}

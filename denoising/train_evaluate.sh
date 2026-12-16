@@ -3,11 +3,11 @@
 #   chmod +x train_evaluate.sh
 #   ./run_exp.sh EXP_NAME CUDA_DEVICE
 # Example:
-#   ./run_exp.sh NEXT_mamba1_vs_mamba2 1
+#   ./run_exp.sh reproduce_syn 1
 # Alias:
 #   echo 'runexp() { nohup ./train_evaluate.sh "$1" "$2" >/dev/null 2>&1 & }' >> ~/.bashrc
 #   source ~/.bashrc
-#   runexp NEXT_mamba2_more_features 1
+#   runexp reproduce_syn 1
 
 
 set -e

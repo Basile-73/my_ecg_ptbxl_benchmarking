@@ -1,0 +1,10 @@
+model_config,data_config
+ant_drnn.yaml,european_st_t_14400.yaml
+chiang_dae.yaml,european_st_t_14400.yaml
+drnet_imunet.yaml,european_st_t_14400.yaml
+drnet_mamba1_3blocks.yaml,european_st_t_14400.yaml
+drnet_unet.yaml,european_st_t_14400.yaml
+imunet.yaml,european_st_t_14400.yaml
+mamba1_3blocks.yaml,european_st_t_14400.yaml
+mecge_eu.yaml,european_st_t_1800.yaml
+unet.yaml,european_st_t_14400.yaml

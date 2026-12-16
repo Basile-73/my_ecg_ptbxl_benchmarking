@@ -1,0 +1,5 @@
+model_config,data_config
+unet__synthetic_14400.yaml,synthetic_14400.yaml
+unet__synthetic_1800.yaml,synthetic_1800.yaml
+unet__synthetic_3600.yaml,synthetic_3600.yaml
+unet__synthetic_7200.yaml,synthetic_7200.yaml

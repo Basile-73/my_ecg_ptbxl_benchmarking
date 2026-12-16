@@ -1,0 +1,10 @@
+model_config,data_config
+ant_drnn.yaml,synthetic_14400.yaml
+chiang_dae.yaml,synthetic_14400.yaml
+drnet_imunet.yaml,synthetic_14400.yaml
+drnet_mamba1_3blocks.yaml,synthetic_14400.yaml
+drnet_unet.yaml,synthetic_14400.yaml
+imunet.yaml,synthetic_14400.yaml
+mamba1_3blocks.yaml,synthetic_14400.yaml
+mecge_eu.yaml,synthetic_1800.yaml
+unet.yaml,synthetic_14400.yaml

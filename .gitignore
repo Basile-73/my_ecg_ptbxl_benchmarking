@@ -20,10 +20,10 @@ __pycache__
 data/
 output/
 **/output2/**
-denoising/experiments/
 ecg_noise/
 logs/
-**configs/
+# configs are tracked; only generated ones are ignored
+denoising/noise/configs/temp/
 **.pth
 
 #ide
@@ -37,7 +37,6 @@ denoising/outputs/
 **/mail/*
 **/wandb/*
 
-plot_examples/*
 *.ttf
 sample_*.png
 fonts/*

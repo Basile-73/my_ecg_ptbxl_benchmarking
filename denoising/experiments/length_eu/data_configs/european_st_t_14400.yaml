@@ -1,0 +1,9 @@
+# Recovered from W&B (first run: ejndaokw).
+# Not logged, filled in: `dataset` from tag; data_path, European ST-T filter settings confirmed from the data 2.5519
+dataset: european_st_t
+split_length: 14400
+simulation_params: {duration: 40, sampling_rate: 360}
+data_volume: {n_samples_test: 256, n_samples_train: 2048, save_clean_samples: true}
+noise_paths: {config_path: noise/configs/default.yaml, data_path: noise/data}
+european_st_t_params: {data_path: data/european_st_t/physionet.org/files/edb/1.0.0, duration: 40, lowcut: 1.0, highcut: 45.0,
+  alpha: null, ma_window: null}

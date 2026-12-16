@@ -1,5 +1,5 @@
 from trainer import SimpleTrainer, Stage2Trainer, MambaTrainer
-from utils.read_configs import get_configs, assemble_configs, get_config_paths
+from utils.read_configs import get_configs, assemble_configs, get_config_paths, get_experiment_configs
 import itertools
 from datetime import datetime
 import yaml, os
@@ -28,8 +28,6 @@ def set_epochs(experiment_name):
         #data['data_volume']['n_samples_train'] = 8192
         ryaml.dump(data, p)
 
-# check_paths('NEXT_mamba_synthetic')
-# set_epochs('NEXT_mamba_synthetic')
 
 def group_configs(configs: list[str]):
      sort_key = lambda config: config.get('split_length', float('inf'))
@@ -67,12 +65,7 @@ def save_config(config, now_str, model_name):
 
 def main(experiment_name):
     now_str = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    model_configs = get_configs(f'experiments/{experiment_name}/model_configs')
-    data_configs = get_configs(f'experiments/{experiment_name}/data_configs')
-
-    configs = []
-    for model_config, data_config in itertools.product(model_configs, data_configs):
-        configs.append({**model_config, **data_config})
+    configs = get_experiment_configs(experiment_name)  # honours experiments/<name>/pairs.csv
 
     stage_1_configs, stage_2_configs, mamba_configs = group_configs(configs)
 

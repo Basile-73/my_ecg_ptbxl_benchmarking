@@ -1,0 +1,8 @@
+model_config,data_config
+ant_drnn.yaml,ptb_xl_3600.yaml
+chiang_dae.yaml,ptb_xl_3600.yaml
+drnet_imunet.yaml,ptb_xl_3600.yaml
+drnet_unet.yaml,ptb_xl_3600.yaml
+imunet.yaml,ptb_xl_3600.yaml
+mecge_eu.yaml,ptb_xl_1800.yaml
+unet.yaml,ptb_xl_3600.yaml

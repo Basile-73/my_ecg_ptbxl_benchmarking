@@ -1,0 +1,2 @@
+# default noise setting — values from the paper (Table IV/XI)
+SNR: {bw: 2.5, ma: 7.5, em: 12.5, AWGN: 22.5}

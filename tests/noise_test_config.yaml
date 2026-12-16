@@ -1,0 +1,13 @@
+# Data settings for tests/test_noise.py (paper Fig. IV). Recreated: the original best_models_100.yaml is lost.
+datafolder: data/physionet.org/files/ptb-xl/1.0.3/
+sampling_frequency: 100
+random_seed: 42
+train_fold: 8
+val_fold: 9
+test_fold: 10
+preprocessing:
+  bandpass_lowcut: 1.0
+  bandpass_highcut: 45.0
+  bandpass_order: 2
+  normalization: standard
+  normalization_axis: all

@@ -1,0 +1,11 @@
+# Recovered from W&B run(s): py4x7js8
+model:
+  name: mamba1_3blocks_ptb_l0
+  is_mamba: true
+  is_stage_2: false
+  mamba_params: {learnable_compression: 2, mamba_type: Mamba1, n_blocks: 3}
+  train_mamba_only: false
+  type: unet_mamba_block
+training: {T_max: 400, batch_size: 32, batchsize: 32, early_stopping_patience: 400, ema: false, ema_decay: 0.999, epochs: 400,
+  eta_min: 1.0e-06, learning_rate: 0.0008, loss_function: MSE, optimizer: Adam, scheduler: CosineAnnealingWithWarmup, wandb: true,
+  warmup_epochs: 10, warmup_start_factor: 0.01}

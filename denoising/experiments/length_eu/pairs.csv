@@ -1,0 +1,5 @@
+model_config,data_config
+unet__european_st_t_14400.yaml,european_st_t_14400.yaml
+unet__european_st_t_1800.yaml,european_st_t_1800.yaml
+unet__european_st_t_3600.yaml,european_st_t_3600.yaml
+unet__european_st_t_7200.yaml,european_st_t_7200.yaml

@@ -1,0 +1,47 @@
+# Paper model set (8 training folds), reassembled from W&B. Run from the repo root.
+# Guessed: sampling_frequency, classification_outputfolder, bandpass.
+# Lead-specific weights come from two experiments (8.1 = leads 0-5, 8.2 = leads 6-11): after
+# training, copy them to model_weights/LS_mamba_ptb_xl_non_linear_8_ptb_xl_best_3600_mamba1_3blocks_ptb_l*.pth
+experiment_name: report_medium_8_ls
+sampling_frequency: 360
+datafolder: data/physionet.org/files/ptb-xl/1.0.3/
+outputfolder: downstream/output
+classification_outputfolder: classification/output/refactored500
+val_fold: 9
+test_fold: 10
+noise_data_path: denoising/noise/data
+bandpass: true
+evaluation: {bootstrap_samples: 1000}
+hardware: {use_cuda: true}
+noise_config_path: denoising/noise/configs/default.yaml
+models:
+- {name: ant_drnn, type: ant_drnn, is_mamba: false, is_stage_2: false, model_path: denoising/model_weights/reproduce_ptbxl_selected_8_ptb_xl_best_3600_ant_drnn.pth}
+- {name: chiang_dae, type: chiang_dae, is_mamba: false, is_stage_2: false, model_path: denoising/model_weights/reproduce_ptbxl_selected_8_ptb_xl_best_3600_chiang_dae.pth}
+- {name: drnet_imunet, type: drnet, is_mamba: false, is_stage_2: true, model_path: denoising/model_weights/reproduce_ptbxl_selected_8_ptb_xl_best_3600_drnet_imunet.pth,
+  stage_1_type: imunet, stage_1_weights_path: denoising/model_weights/reproduce_ptbxl_ptb_xl_best_3600_imunet.pth}
+- {name: drnet_unet, type: drnet, is_mamba: false, is_stage_2: true, model_path: denoising/model_weights/reproduce_ptbxl_selected_8_ptb_xl_best_3600_drnet_unet.pth,
+  stage_1_type: unet, stage_1_weights_path: denoising/model_weights/reproduce_ptbxl_ptb_xl_best_3600_unet.pth}
+- {name: imunet, type: imunet, is_mamba: false, is_stage_2: false, model_path: denoising/model_weights/reproduce_ptbxl_selected_8_ptb_xl_best_3600_imunet.pth}
+- {name: mecge_eu, type: mecge, is_mamba: false, is_stage_2: false, model_path: denoising/model_weights/reproduce_ptbxl_selected_8_ptb_xl_best_1800_mecge_eu.pth}
+- {name: unet, type: unet, is_mamba: false, is_stage_2: false, model_path: denoising/model_weights/reproduce_ptbxl_selected_8_ptb_xl_best_3600_unet.pth}
+- name: mamba1_3blocks_3
+  type: unet_mamba_block
+  is_mamba: true
+  is_stage_2: false
+  model_path: denoising/model_weights/reproduce_ptbxl_selected_non_linear_stability_8_ptb_xl_best_3600_mamba1_3blocks_3.pth
+  mamba_params: {learnable_compression: 2, mamba_type: Mamba1, n_blocks: 3}
+- name: drnet_mamba1_3blocks
+  type: drnet
+  is_mamba: false
+  is_stage_2: true
+  model_path: denoising/model_weights/reproduce_ptbxl_selected_non_linear_stage_2_best_8_ptb_xl_best_3600_drnet_mamba1_3blocks.pth
+  mamba_params: {learnable_compression: 2, mamba_type: Mamba1, n_blocks: 3}
+  stage_1_type: unet_mamba_block
+  stage_1_weights_path: denoising/model_weights/reproduce_ptbxl_selected_non_linear_stability_8_ptb_xl_best_3600_mamba1_3blocks_3.pth
+- name: mamba1_3blocks_ls
+  type: unet_mamba_block
+  is_mamba: true
+  is_stage_2: false
+  model_path: denoising/model_weights/LS_mamba_ptb_xl_non_linear_8_ptb_xl_best_3600_mamba1_3blocks_ptb_l{lead}.pth
+  mamba_params: {learnable_compression: 2, mamba_type: Mamba1, n_blocks: 3}
+  lead_specific: true

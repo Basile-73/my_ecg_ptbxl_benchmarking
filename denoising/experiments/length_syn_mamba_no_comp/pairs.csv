@@ -1,0 +1,5 @@
+model_config,data_config
+mamba1_3blocks_1__synthetic_14400.yaml,synthetic_14400.yaml
+mamba1_3blocks_1__synthetic_1800.yaml,synthetic_1800.yaml
+mamba1_3blocks_1__synthetic_3600.yaml,synthetic_3600.yaml
+mamba1_3blocks_1__synthetic_7200.yaml,synthetic_7200.yaml

@@ -32,7 +32,7 @@ _PLOT_RCPARAMS = {
     "legend.fontsize": 36,
 }
 
-CONFIG_PATH = Path("experiments/reproduce_eu_smooth/data_configs/eu.yaml")
+CONFIG_PATH = Path("experiments/reproduce_eu/data_configs/european_st_t_14400.yaml")
 OUTPUT_DIR = Path("visualisation/output/eu_examples")
 SAMPLE_INDICES = [0, 1, 2]
 SPLIT_LENGTH = 3600  # 10 s at 360 Hz

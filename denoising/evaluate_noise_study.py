@@ -57,19 +57,18 @@ def _combined_snr_db(snr_db_dict):
 
 # 3. build and filter all model configs
 import itertools
-from utils.read_configs import get_configs
+from pathlib import Path
+from utils.read_configs import get_configs, get_experiment_configs
 from datetime import datetime
 from copy import deepcopy
 
 final_res = []
 for experiment in test_config['experiments']:
     experiment_name = experiment.split('/')[-1]
-    model_configs = get_configs(f'{experiment}/model_configs')
-    data_configs = get_configs(f'{experiment}/data_configs')
+    exp_path = Path(experiment)
 
     configs = [] # One config per model
-    for model_config, data_config in itertools.product(model_configs, data_configs):
-            candidate_config = {**model_config, **data_config}
+    for candidate_config in get_experiment_configs(exp_path.name, root=exp_path.parent):  # honours pairs.csv
             if (candidate_config['model']['type'] in test_config['filters']['model_types'] and
                 candidate_config['dataset'] in test_config['filters']['datasets']):
                 configs.append(candidate_config)

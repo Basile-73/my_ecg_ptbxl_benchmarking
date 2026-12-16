@@ -1,0 +1,16 @@
+# Recovered from W&B (first run: py3mse2f).
+# Not logged, filled in: `dataset` from tag; -
+dataset: synthetic
+split_length: 3600
+simulation_params:
+  duration: 40
+  heart_rate: [60, 80]
+  heart_rate_std: 5
+  lfhfratio: 0.001
+  means_ai: [1.2, -5, 30, -7.5, 0.75]
+  means_bi: [0.25, 0.1, 0.1, 0.1, 0.4]
+  sampling_rate: 360
+  stds_ai: [0.6, 0.2, 0, 1, 0.35]
+  stds_bi: [0.1, 0.1, 0, 0, 0]
+data_volume: {n_samples_test: 256, n_samples_train: 1024, save_clean_samples: true}
+noise_paths: {config_path: noise/configs/default.yaml, data_path: noise/data}

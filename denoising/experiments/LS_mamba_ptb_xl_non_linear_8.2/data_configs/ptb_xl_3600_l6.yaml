@@ -1,0 +1,9 @@
+# Recovered from W&B (first run: 5n6bxof1).
+# Not logged, filled in: `dataset` from tag; data_path, PTB-XL lead/filter settings: confirmed from the data
+dataset: ptb_xl
+split_length: 3600
+simulation_params: {duration: 10, sampling_rate: 360}
+data_volume: {n_folds_test: 1, n_folds_train: 8, save_clean_samples: true}
+noise_paths: {config_path: noise/configs/default.yaml, data_path: noise/data}
+ptb_xl_params: {data_path: data/ptb_xl/physionet.org/files/ptb-xl/1.0.3, original_sampling_rate: 500, lead_index: 6, select_best_lead: false,
+  remove_bad_labels: false}

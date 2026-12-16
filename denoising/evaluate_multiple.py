@@ -1,5 +1,5 @@
 from train_multiple import get_model_weights_name, group_configs, save_config
-from utils.read_configs import get_configs
+from utils.read_configs import get_configs, get_experiment_configs
 import itertools
 from evaluator import Evaluator, Stage2Evaluator
 from datetime import datetime
@@ -7,12 +7,7 @@ import traceback
 
 def main(experiment_name):
     now_str = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    model_configs = get_configs(f'experiments/{experiment_name}/model_configs')
-    data_configs = get_configs(f'experiments/{experiment_name}/data_configs')
-
-    configs = []
-    for model_config, data_config in itertools.product(model_configs, data_configs):
-        configs.append({**model_config, **data_config})
+    configs = get_experiment_configs(experiment_name)  # honours experiments/<name>/pairs.csv
 
     stage_1_configs, stage_2_configs, mamba_configs = group_configs(configs)
 

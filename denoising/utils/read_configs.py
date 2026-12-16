@@ -24,6 +24,34 @@ def get_configs(path: Path):
                     configs.append(yaml.safe_load(f))
         return configs
 
+def get_experiment_configs(experiment_name: str, root="experiments"):
+    """Merged model×data configs of an experiment.
+
+    By default this is the full Cartesian product of model_configs/*.yaml and
+    data_configs/*.yaml. If experiments/<name>/pairs.csv exists (columns
+    model_config,data_config with file names), only the listed pairs are returned,
+    e.g. for lead-specific PTB-XL models or models trained at different lengths.
+    """
+    import csv
+    exp_dir = Path(root) / experiment_name
+
+    def named(folder):
+        return [(f, yaml.safe_load(open(folder / f)))
+                for f in sorted(os.listdir(folder)) if f.endswith(".yaml")]
+
+    pairs_file = exp_dir / "pairs.csv"
+    wanted = None
+    if pairs_file.exists():
+        with open(pairs_file) as f:
+            wanted = {(r["model_config"], r["data_config"]) for r in csv.DictReader(f)}
+
+    configs = []
+    for (mf, model_config), (df, data_config) in itertools.product(
+            named(exp_dir / "model_configs"), named(exp_dir / "data_configs")):
+        if wanted is None or (mf, df) in wanted:
+            configs.append({**model_config, **data_config})
+    return configs
+
 def assemble_configs(data_configs: list[dict], model_configs: list[dict]):
         configs = []
         for data_config, model_config in itertools.product(data_configs, model_configs):

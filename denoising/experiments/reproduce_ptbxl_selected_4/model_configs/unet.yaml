@@ -1,0 +1,4 @@
+# Recovered from W&B run(s): 1c4y7wkx
+model: {name: unet, is_mamba: false, is_stage_2: false, seed: 42, type: unet}
+training: {batch_size: 32, batchsize: 32, early_stopping_patience: 120, epochs: 500, learning_rate: 0.001, loss_function: MSE,
+  optimizer: Adam, scheduler: ReduceLROnPlateau, wandb: true}

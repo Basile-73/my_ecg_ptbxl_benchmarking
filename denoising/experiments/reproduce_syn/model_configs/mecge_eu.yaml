@@ -1,0 +1,4 @@
+# Recovered from W&B run(s): knpdhh7x
+model: {name: mecge_eu, is_mamba: false, is_stage_2: false, type: mecge}
+training: {batch_size: 32, batchsize: 32, early_stopping_patience: 15, epochs: 120, learning_rate: 0.0001, loss_function: MSE,
+  optimizer: AdamW, scheduler: ExponentialLR, wandb: true}

@@ -1,0 +1,2 @@
+# light noise setting — values from the paper (Table IV/XI)
+SNR: {bw: 5.0, ma: 10.0, em: 15.0, AWGN: 25.0}

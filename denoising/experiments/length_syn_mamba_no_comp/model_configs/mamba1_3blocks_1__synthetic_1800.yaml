@@ -1,0 +1,13 @@
+# Recovered from W&B run(s): wa6ffjwi
+model:
+  name: mamba1_3blocks_1
+  is_mamba: true
+  is_stage_2: false
+  mamba_params: {mamba_type: Mamba1, n_blocks: 3}
+  pre_trained_weights_path: model_weights/length_syn_synthetic_best_1800_unet.pth
+  seed: 42
+  train_mamba_only: false
+  type: unet_mamba_block
+training: {T_max: 400, batch_size: 32, batchsize: 32, early_stopping_patience: 100, ema: false, ema_decay: 0.999, epochs: 500,
+  eta_min: 1.0e-06, learning_rate: 0.0008, loss_function: MSE, optimizer: Adam, scheduler: CosineAnnealingWithWarmup, wandb: true,
+  warmup_epochs: 10, warmup_start_factor: 0.01}

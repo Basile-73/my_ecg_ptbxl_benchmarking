@@ -1,0 +1,7 @@
+model_config,data_config
+mamba1_3blocks_ptb_l10.yaml,ptb_xl_3600_l10.yaml
+mamba1_3blocks_ptb_l11.yaml,ptb_xl_3600_l11.yaml
+mamba1_3blocks_ptb_l6.yaml,ptb_xl_3600_l6.yaml
+mamba1_3blocks_ptb_l7.yaml,ptb_xl_3600_l7.yaml
+mamba1_3blocks_ptb_l8.yaml,ptb_xl_3600_l8.yaml
+mamba1_3blocks_ptb_l9.yaml,ptb_xl_3600_l9.yaml

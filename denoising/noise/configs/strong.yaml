@@ -1,0 +1,2 @@
+# strong noise setting — values from the paper (Table IV/XI)
+SNR: {bw: 0.0, ma: 5.0, em: 10.0, AWGN: 20.0}

@@ -1,0 +1,12 @@
+# Recovered from W&B run(s): 793p0eht
+model:
+  name: drnet_mamba1_3blocks
+  is_mamba: false
+  is_stage_2: true
+  mamba_params: {learnable_compression: 2, mamba_type: Mamba1, n_blocks: 3}
+  seed: 42
+  stage_1_type: unet_mamba_block
+  stage_1_weights_path: model_weights/reproduce_eu_non_linear_stability_test_european_st_t_best_14400_mamba1_3blocks_2.pth
+  type: drnet
+training: {batch_size: 32, early_stopping_patience: 240, ema: false, epochs: 500, learning_rate: 0.001, loss_function: MSE,
+  optimizer: Adam, scheduler: ReduceLROnPlateau, wandb: true}
