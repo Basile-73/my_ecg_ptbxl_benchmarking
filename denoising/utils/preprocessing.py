@@ -1,6 +1,6 @@
 """
 ECG Preprocessing utilities.
-Adapted from mycode/denoising/denoising_utils/preprocessing.py
+Adapted from downstream/denoising_utils/preprocessing.py
 """
 import numpy as np
 import pandas as pd

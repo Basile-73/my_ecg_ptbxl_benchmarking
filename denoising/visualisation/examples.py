@@ -1,6 +1,6 @@
 """Cherry-pick denoising examples where the lead model shines.
 
-Usage (from new_code/):
+Usage (from denoising/):
     python -m visualisation.examples --config visualisation/example_config/eu_cherry_pick.yaml
     python -m visualisation.examples --config visualisation/example_config/eu_cherry_pick.yaml --plot 0
     python -m visualisation.examples --config visualisation/example_config/eu_cherry_pick.yaml --plot 0 1 2

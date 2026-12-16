@@ -5,9 +5,9 @@ test_name: "normalization_channel"
 
 # List of .npy files to analyze
 files:
-  - "code/denoising/output/exp_denoising_norm_channel/data/clean_test.npy"
-  - "code/denoising/output/exp_denoising_norm_channel/data/clean_train.npy"
-  - "code/denoising/output/exp_denoising_norm_channel/data/clean_val.npy"
+  - "downstream/output/exp_denoising_norm_channel/data/clean_test.npy"
+  - "downstream/output/exp_denoising_norm_channel/data/clean_train.npy"
+  - "downstream/output/exp_denoising_norm_channel/data/clean_val.npy"
 
 # Expected number of dimensions (e.g., 3 for 3D arrays)
 # Set to null to skip dimension checking

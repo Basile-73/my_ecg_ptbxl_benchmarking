@@ -52,7 +52,7 @@ import pickle
 script_dir = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, script_dir)
 sys.path.insert(0, os.path.join(script_dir, '../classification'))
-sys.path.insert(0, os.path.join(script_dir, '../../ecg_noise/source'))
+sys.path.insert(0, os.path.join(script_dir, '../ecg_noise/source'))
 
 
 from denoising_utils.preprocessing import normalize_signals, bandpass_filter, normalize_robust, denormalize_robust
@@ -60,12 +60,12 @@ from denoising_utils.downstream import roc_by_class, compute_bootstrap_ci, calib
 from ecg_noise_factory.noise import NoiseFactory
 from utils.utils import load_dataset, apply_standardizer, select_data, compute_label_aggregations
 
-sys.path.insert(0, os.path.join(script_dir, '../../'))
-from new_code.utils.getters import get_model
-from new_code.visualisation.maps import COLOR_MAP, OUR_MODELS, NAME_MAP, EXCLUDE_MODELS, CLASSIFICATION_MODEL_NAMES, CLASSIFICATION_MODEL_NAMES, plot_font_sizes
+sys.path.insert(0, os.path.join(script_dir, '..'))
+from denoising.utils.getters import get_model
+from denoising.visualisation.maps import COLOR_MAP, OUR_MODELS, NAME_MAP, EXCLUDE_MODELS, CLASSIFICATION_MODEL_NAMES, CLASSIFICATION_MODEL_NAMES, plot_font_sizes
 
 
-def load_config(config_path='code/denoising/configs/denoising_config.yaml'):
+def load_config(config_path='downstream/configs/test.yaml'):
     """Load denoising configuration."""
     with open(config_path, 'r') as f:
         return yaml.safe_load(f)
@@ -325,7 +325,7 @@ def validate_lead_specific_configs(model_configs):
                     )
 
 
-def evaluate_downstream(config_path='code/denoising/configs/denoising_config.yaml', base_exp='exp0',
+def evaluate_downstream(config_path='downstream/configs/test.yaml', base_exp='exp0',
                        classification_sampling_rate=500, classifier_names=None, compute_per_class=False,
                        show_legend=True, large_font=False, narrow=False):
     """
@@ -381,12 +381,12 @@ def evaluate_downstream(config_path='code/denoising/configs/denoising_config.yam
 
     # set the base path
     base_exp_path = os.path.join(
-        os.path.dirname(os.path.dirname(os.path.dirname(__file__))),
+        os.path.dirname(os.path.dirname(__file__)),
         config['classification_outputfolder'], base_exp
         )
     if not os.path.exists(base_exp_path):
         # Try without the '..' if outputfolder already includes the right path
-        base_exp_path = os.path.join('../../output', base_exp)
+        base_exp_path = os.path.join('../output', base_exp)
 
     if not os.path.exists(base_exp_path):
         raise FileNotFoundError(f"Base experiment not found: {base_exp_path}")
@@ -449,12 +449,12 @@ def evaluate_downstream(config_path='code/denoising/configs/denoising_config.yam
     print("-"*80)
 
     noise_data_path = os.path.join(
-            os.path.dirname(os.path.dirname(os.path.dirname(__file__))),
+            os.path.dirname(os.path.dirname(__file__)),
             config['noise_data_path']
             )
 
     noise_config_path = os.path.join(
-            os.path.dirname(os.path.dirname(os.path.dirname(__file__))),
+            os.path.dirname(os.path.dirname(__file__)),
             config['noise_config_path']
             )
 
@@ -1487,8 +1487,8 @@ def create_improvement_heatmap(results_df, output_folder, metric='auc', large_fo
 
         print(f"✓ {metric_label} heatmap saved to: {plot_path}")
 
-# results_df = pd.read_csv('/local/home/bamorel/my_ecg_ptbxl_benchmarking/mycode/denoising/output/report_strong_ls/downstream_results/exp0/downstream_classification_results.csv')
-# output_folder = '/local/home/bamorel/my_ecg_ptbxl_benchmarking/mycode/denoising/output/report_strong_ls/downstream_results/exp0'
+# results_df = pd.read_csv('/local/home/bamorel/my_ecg_ptbxl_benchmarking/downstream/output/report_strong_ls/downstream_results/exp0/downstream_classification_results.csv')
+# output_folder = '/local/home/bamorel/my_ecg_ptbxl_benchmarking/downstream/output/report_strong_ls/downstream_results/exp0'
 # plot_downstream_results(results_df, output_folder)
 
 
@@ -1522,7 +1522,7 @@ Examples:
   python evaluate_downstream.py --base-exp exp1 --classification-fs 500 --classifiers all
         """
     )
-    parser.add_argument('--config', type=str, default='mycode/denoising/configs/test.yaml',
+    parser.add_argument('--config', type=str, default='downstream/configs/test.yaml',
                        help='Path to denoising config file')
     parser.add_argument('--base-exp', type=str, default='exp0',
                        help='Name of base classification experiment')

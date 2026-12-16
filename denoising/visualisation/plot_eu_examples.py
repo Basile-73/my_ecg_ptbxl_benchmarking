@@ -1,6 +1,6 @@
 """Plot example signals from the EuropeanSTTDataset for alpha=None vs alpha=2.
 
-Run from new_code/:
+Run from denoising/:
     python -m visualisation.plot_eu_examples
 """
 

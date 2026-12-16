@@ -12,7 +12,7 @@ def main():
 
     datafolder = 'data/physionet.org/files/ptb-xl/1.0.3/'
     # datafolder_icbeb = '../../data/ICBEB/' # ICBEB data not available
-    outputfolder = 'mycode/classification/output/refactored500/'
+    outputfolder = 'classification/output/refactored500/'
     sampling_frequency = 500
 
     models = [

@@ -1,7 +1,7 @@
 """Plot the European ST-T samples with the highest beat-to-beat irregularity
 alongside a synthetic counterpart of the same length.
 
-Run from new_code/:
+Run from denoising/:
     python -m visualisation.plot_eu_irregular_vs_synthetic --top-n 5 --pool-size 4096
 """
 

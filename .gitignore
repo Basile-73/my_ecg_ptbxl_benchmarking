@@ -20,7 +20,7 @@ __pycache__
 data/
 output/
 **/output2/**
-new_code/experiments/
+denoising/experiments/
 ecg_noise/
 logs/
 **configs/
@@ -31,7 +31,7 @@ logs/
 .claude
 */.claude
 
-new_code/outputs/
+denoising/outputs/
 */todo.txt
 
 **/mail/*
@@ -41,4 +41,4 @@ plot_examples/*
 *.ttf
 sample_*.png
 fonts/*
-new_code/visualisation/example_config/*
+denoising/visualisation/example_config/*

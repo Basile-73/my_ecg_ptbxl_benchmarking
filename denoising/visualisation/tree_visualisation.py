@@ -34,12 +34,12 @@ plt.rcParams["font.family"] = "CMU Serif"
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent.parent
 
-RESULTS_CSV = REPO_ROOT / "mycode/denoising/output/report_strong_8_ls/downstream_results/exp0/per_class_roc_results_exp0.csv"
+RESULTS_CSV = REPO_ROOT / "downstream/output/report_strong_8_ls/downstream_results/exp0/per_class_roc_results_exp0.csv"
 SCP_STATEMENTS = REPO_ROOT / "data/physionet.org/files/ptb-xl/1.0.3/scp_statements.csv"
-Y_TEST_PATH = REPO_ROOT / "new_code/classification/output2/exp0/data/y_test.npy"
-MLB_PATH = REPO_ROOT / "new_code/classification/output2/exp0/data/mlb.pkl"
+Y_TEST_PATH = REPO_ROOT / "classification/output/refactored500/exp0/data/y_test.npy"
+MLB_PATH = REPO_ROOT / "classification/output/refactored500/exp0/data/mlb.pkl"
 
-OUTPUT_DIR = REPO_ROOT / "new_code/visualisation/output/trees/report_strong_8_ls_lf"
+OUTPUT_DIR = REPO_ROOT / "denoising/visualisation/output/trees/report_strong_8_ls_lf"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 OMIT_TITLE = True

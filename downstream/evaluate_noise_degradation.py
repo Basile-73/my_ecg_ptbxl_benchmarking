@@ -2,7 +2,7 @@
 Quantify how noise degrades downstream classification performance.
 
 No denoisers are involved. For each combined-noise level (10 points over the
-plausible_range from new_code/experiments/noise_study/report_stage1.yaml), noisy
+plausible_range from denoising/experiments/noise_study/report_stage1.yaml), noisy
 validation signals are classified by 3 pre-trained classifiers and macro-AUC +
 macro-F1 are reported with bootstrap 95% CIs.
 
@@ -47,8 +47,8 @@ plt.rcParams["font.family"] = "CMU Serif"
 script_dir = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, script_dir)
 sys.path.insert(0, os.path.join(script_dir, '../classification'))
-sys.path.insert(0, os.path.join(script_dir, '../../ecg_noise/source'))
-sys.path.insert(0, os.path.join(script_dir, '../../'))
+sys.path.insert(0, os.path.join(script_dir, '../ecg_noise/source'))
+sys.path.insert(0, os.path.join(script_dir, '..'))
 
 from evaluate_downstream import load_config, load_classification_model
 from evaluate_downstream_clf_metrics import compute_binary_metrics_ci
@@ -56,14 +56,14 @@ from evaluate_downstream_clf_metrics import compute_binary_metrics_ci
 from denoising_utils.downstream import compute_bootstrap_ci, calibrate_temperature
 from ecg_noise_factory.noise import NoiseFactory
 from utils.utils import load_dataset, apply_standardizer, select_data, compute_label_aggregations
-from new_code.visualisation.maps import CLASSIFICATION_MODEL_NAMES, plot_font_sizes
+from denoising.visualisation.maps import CLASSIFICATION_MODEL_NAMES, plot_font_sizes
 
 
 # ---------------------------------------------------------------------------
-# Noise-level construction (matches new_code/evaluate_noise_study.py)
+# Noise-level construction (matches denoising/evaluate_noise_study.py)
 # ---------------------------------------------------------------------------
 
-# plausible_range from new_code/experiments/noise_study/report_stage1.yaml
+# plausible_range from denoising/experiments/noise_study/report_stage1.yaml
 PLAUSIBLE_RANGE = {
     'em':   [10, 15],
     'bw':   [0, 5],
@@ -185,11 +185,11 @@ def evaluate_noise_degradation(
 
     # -------- Locate classification experiment folder -----------------------
     base_exp_path = os.path.join(
-        os.path.dirname(os.path.dirname(os.path.dirname(__file__))),
+        os.path.dirname(os.path.dirname(__file__)),
         config['classification_outputfolder'], base_exp,
     )
     if not os.path.exists(base_exp_path):
-        base_exp_path = os.path.join('../../output', base_exp)
+        base_exp_path = os.path.join('../output', base_exp)
     if not os.path.exists(base_exp_path):
         raise FileNotFoundError(f"Base experiment not found: {base_exp_path}")
 
@@ -234,11 +234,11 @@ def evaluate_noise_degradation(
 
     # -------- Noise factory -------------------------------------------------
     noise_data_path = os.path.join(
-        os.path.dirname(os.path.dirname(os.path.dirname(__file__))),
+        os.path.dirname(os.path.dirname(__file__)),
         config['noise_data_path'],
     )
     noise_config_path = os.path.join(
-        os.path.dirname(os.path.dirname(os.path.dirname(__file__))),
+        os.path.dirname(os.path.dirname(__file__)),
         config['noise_config_path'],
     )
     factory = NoiseFactory(
@@ -412,7 +412,7 @@ def plot_noise_degradation(df, output_folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=str,
-                        default='mycode/denoising/configs/report_default.yaml')
+                        default='downstream/configs/report_default.yaml')
     parser.add_argument('--base-exp', type=str, default='exp1.1.1')
     parser.add_argument('--sampling-rate', type=int, default=100)
     parser.add_argument('--classifiers', nargs='+', default=DEFAULT_CLASSIFIERS)

@@ -23,8 +23,8 @@ from scipy.stats import spearmanr
 # Add paths for imports
 repo_root = Path(__file__).parent.parent
 sys.path.insert(0, str(repo_root / 'ecg_noise' / 'source'))
-sys.path.insert(0, str(repo_root / 'mycode' / 'classification'))
-sys.path.insert(0, str(repo_root / 'mycode' / 'denoising'))
+sys.path.insert(0, str(repo_root / 'classification'))
+sys.path.insert(0, str(repo_root / 'downstream'))
 
 # Import required modules
 from utils.utils import load_dataset
@@ -56,7 +56,7 @@ def test_noise_characterization():
 
     # Load a denoising config to extract preprocessing parameters
     # This ensures we match DenoisingExperiment.prepare() exactly
-    denoising_config_path = repo_root / 'mycode' / 'denoising' / 'configs' / 'best_models_100.yaml'
+    denoising_config_path = repo_root / 'tests' / 'noise_test_config.yaml'
     print(f"\nLoading denoising config from: {denoising_config_path}")
     with open(denoising_config_path, 'r') as f:
         denoising_config = yaml.safe_load(f)
@@ -71,7 +71,7 @@ def test_noise_characterization():
 
     # Setup paths
     noise_data_path = str(repo_root / 'ecg_noise' / 'data')
-    noise_configs_dir = repo_root / 'noise' / 'configs'
+    noise_configs_dir = repo_root / 'denoising' / 'noise' / 'configs'
     output_plot_path = repo_root / 'tests' / 'noise_characterization_results.png'
 
     print(f"  Datafolder: {datafolder}")

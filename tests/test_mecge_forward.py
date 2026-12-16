@@ -8,8 +8,8 @@ import os
 import torch
 import yaml
 
-# Add the MECG-E models directory to the path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'mycode', 'denoising', 'denoising_models', 'my_MECG-E', 'models'))
+# Add the MECGE model directory (denoising/ copy) to the path
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'denoising', 'models', 'MECGE'))
 
 from MECGE import MECGE
 
@@ -208,14 +208,12 @@ def main():
     """Run tests for all feature types."""
 
     # Get the base directory
-    base_dir = os.path.join(os.path.dirname(__file__), '..', 'mycode', 'denoising', 'denoising_models', 'my_MECG-E')
+    base_dir = os.path.join(os.path.dirname(__file__), '..', 'denoising', 'models', 'MECGE')
     config_dir = os.path.join(base_dir, 'config')
 
     # Test configurations
     test_configs = [
-        (os.path.join(config_dir, 'MECGE_phase.yaml'), 'pha'),
-        (os.path.join(config_dir, 'MECGE_complex.yaml'), 'cpx'),
-        (os.path.join(config_dir, 'MECGE_wav.yaml'), 'wav'),
+        (os.path.join(config_dir, 'MECGE_phase.yaml'), 'pha'),  # only variant used in the paper
     ]
 
     results = {}

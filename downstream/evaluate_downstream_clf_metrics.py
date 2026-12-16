@@ -34,15 +34,15 @@ from evaluate_downstream import (
 )
 
 sys.path.insert(0, os.path.join(script_dir, '../classification'))
-sys.path.insert(0, os.path.join(script_dir, '../../ecg_noise/source'))
-sys.path.insert(0, os.path.join(script_dir, '../../'))
+sys.path.insert(0, os.path.join(script_dir, '../ecg_noise/source'))
+sys.path.insert(0, os.path.join(script_dir, '..'))
 
 from denoising_utils.preprocessing import normalize_robust, denormalize_robust, bandpass_filter
 from denoising_utils.downstream import calibrate_temperature
 from ecg_noise_factory.noise import NoiseFactory
 from utils.utils import load_dataset, apply_standardizer, select_data, compute_label_aggregations
-from new_code.utils.getters import get_model
-from new_code.visualisation.maps import COLOR_MAP, OUR_MODELS, NAME_MAP, EXCLUDE_MODELS
+from denoising.utils.getters import get_model
+from denoising.visualisation.maps import COLOR_MAP, OUR_MODELS, NAME_MAP, EXCLUDE_MODELS
 
 
 # ---------------------------------------------------------------------------
@@ -408,7 +408,7 @@ def save_macro_latex_tables(results_df, results_folder, base_exp):
 # Main evaluation
 # ---------------------------------------------------------------------------
 
-def evaluate_clf_metrics(config_path='mycode/denoising/configs/test.yaml', base_exp='exp0',
+def evaluate_clf_metrics(config_path='downstream/configs/test.yaml', base_exp='exp0',
                          classification_sampling_rate=100, classifier_names=None,
                          threshold=0.5, compute_per_class=False):
     """
@@ -456,11 +456,11 @@ def evaluate_clf_metrics(config_path='mycode/denoising/configs/test.yaml', base_
     test_fold  = config['test_fold']
 
     base_exp_path = os.path.join(
-        os.path.dirname(os.path.dirname(os.path.dirname(__file__))),
+        os.path.dirname(os.path.dirname(__file__)),
         config['classification_outputfolder'], base_exp
     )
     if not os.path.exists(base_exp_path):
-        base_exp_path = os.path.join('../../output', base_exp)
+        base_exp_path = os.path.join('../output', base_exp)
     if not os.path.exists(base_exp_path):
         raise FileNotFoundError(f"Base experiment not found: {base_exp_path}")
 
@@ -505,11 +505,11 @@ def evaluate_clf_metrics(config_path='mycode/denoising/configs/test.yaml', base_
     print("-"*80)
 
     noise_data_path = os.path.join(
-        os.path.dirname(os.path.dirname(os.path.dirname(__file__))),
+        os.path.dirname(os.path.dirname(__file__)),
         config['noise_data_path']
     )
     noise_config_path = os.path.join(
-        os.path.dirname(os.path.dirname(os.path.dirname(__file__))),
+        os.path.dirname(os.path.dirname(__file__)),
         config['noise_config_path']
     )
 
@@ -831,7 +831,7 @@ Examples:
   python evaluate_downstream_clf_metrics.py --threshold 0.5
         """
     )
-    parser.add_argument('--config', type=str, default='mycode/denoising/configs/test.yaml',
+    parser.add_argument('--config', type=str, default='downstream/configs/test.yaml',
                         help='Path to denoising config file')
     parser.add_argument('--base-exp', type=str, default='exp0',
                         help='PTB-XL experiment (exp0, exp1, exp1.1, exp2, exp3)')

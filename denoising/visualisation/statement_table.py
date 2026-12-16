@@ -1,8 +1,8 @@
 import pandas as pd
 from pathlib import Path
 
-input_path = Path('new_code/data/ptb_xl/physionet.org/files/ptb-xl/1.0.3/scp_statements.csv')
-output_dir = Path('new_code/visualisation/output/statement_table')
+input_path = Path('denoising/data/ptb_xl/physionet.org/files/ptb-xl/1.0.3/scp_statements.csv')
+output_dir = Path('denoising/visualisation/output/statement_table')
 output_dir.mkdir(parents=True, exist_ok=True)
 
 df = pd.read_csv(input_path, index_col=0)

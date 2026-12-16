@@ -17,7 +17,7 @@ metrics_to_ignore = [
 ]
 
 # Directory containing the CSV files
-csv_dir = Path('/local/home/bamorel/my_ecg_ptbxl_benchmarking/new_code/outputs/tabels')
+csv_dir = Path(__file__).resolve().parent.parent / 'outputs' / 'tabels'
 
 # Get all CSV files in the directory
 csv_files = list(csv_dir.glob('*.csv'))
