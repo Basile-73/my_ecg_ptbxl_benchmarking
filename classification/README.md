@@ -1,3 +1,5 @@
+> **Note (this fork):** this is the upstream README of [helme/ecg_ptbxl_benchmarking](https://github.com/helme/ecg_ptbxl_benchmarking), kept for reference and attribution. Its setup section (`ecg_env.yml`, `get_datasets.sh`, ICBEB, `cd code`) does **not** apply here. Those files were removed. Use the root `README.md`, and run `python classification/reproduce_results.py` from the repo root.
+
 # Deep Learning for ECG Analysis: Benchmarks and Insights from PTB-XL
 This repository is accompanying our article [Deep Learning for ECG Analysis: Benchmarks
 and Insights from PTB-XL](https://doi.org/10.1109/jbhi.2020.3022989), which builds on the [PTB-XL dataset](https://www.nature.com/articles/s41597-020-0495-6). 

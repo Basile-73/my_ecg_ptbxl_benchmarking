@@ -1,0 +1,33 @@
+# Unpinned starting point; the exact environment used for the paper was not recorded.
+# Paper timings: Python 3.11-ish, PyTorch 2.9 + CUDA 12.8, NVIDIA RTX A5000 (Linux).
+#
+# Install torch first, matching your CUDA version, e.g.
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+# then mamba (Linux + NVIDIA GPU only):
+#   pip install mamba-ssm causal-conv1d --no-build-isolation
+# and the noise package (separate repo, not on PyPI):
+#   git clone https://github.com/Basile-73/ecg-noise-factory.git ecg_noise && pip install -e ecg_noise
+
+# --- denoising pipeline (denoising/) ---
+numpy
+scipy
+pandas
+matplotlib
+seaborn
+scikit-learn
+tqdm
+pyyaml
+ruamel.yaml
+wfdb
+neurokit2
+torchsummary
+wandb
+pesq        # imported by denoising/models/MECGE/MECGE.py
+joblib
+
+# --- downstream classification (classification, helme benchmark) ---
+# fastai==1.0.61 (may need patching on torch 2.x)
+# optional, only for the wavelet baseline: tensorflow keras PyWavelets scikit-image
+
+# --- tests ---
+pytest
